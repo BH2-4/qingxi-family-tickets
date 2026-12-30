@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+  <title>青溪园 · 白鹭溪畔半日游</title>
+  <link rel="stylesheet" href="garden.css">
+  <script defer src="data.js"></script>
+  <script defer src="visit.js"></script>
+  <script defer src="landscape.js"></script>
+  <script defer src="fares.js"></script>
+  <script defer src="planner.js"></script>
+  <style id="sheet-style">
+    .sheet,.sheet *{box-sizing:border-box}
+    .sheet{background:#fffdf6;color:#143b47;width:min(840px,100%);font:15px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;margin:0 auto;border:1px solid #d6ddd2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+    .sheet :is(h1,h2,p){margin:0}
+    .sheet header{position:relative;isolation:isolate;padding:34px 6%;background:#f5f1e0}
+    .sheet .landscape{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+    .sheet .imprint{font:bold 15px "Songti SC","SimSun",serif;letter-spacing:.14em}
+    .sheet h1{font:900 31px/1.25 "Songti SC","STSong",serif;margin:12px 0 8px;letter-spacing:.04em}
+    .sheet .body{padding:26px 6%}
+    .sheet .bar{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px}
+    .sheet h2{font-size:18px;font-weight:650}
+    .sheet .strip{display:block;width:100%;max-width:660px;margin:16px auto 0;break-inside:avoid}
+    .sheet .ticket-line small{font-size:14px;color:#48676d;margin-left:14px}
+    .sheet .route{margin:18px 0 16px}
+    .sheet .leg{display:grid;grid-template-columns:62px 1fr;position:relative;break-inside:avoid}
+    .sheet .leg time{font:600 16px/1.6 Georgia,serif;color:#15685e}
+    .sheet .leg>div{border-left:1px solid #c8d9cf;padding:0 0 16px 21px}
+    .sheet .leg:last-child>div{border-color:transparent;padding-bottom:0}
+    .sheet .leg>div:before{content:'';width:7px;height:7px;background:#b65231;position:absolute;top:8px;left:59px;border-radius:50%}
+    .sheet .leg p,.sheet .dim{font-size:14px;color:#4a6469}
+    .sheet .part{border-top:1px dashed #afbeb4;margin-top:22px;padding-top:17px;break-inside:avoid}
+    .sheet .ticket-line{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:6px 0}
+    .sheet .ticket-line span:last-child{white-space:nowrap}
+    .sheet .cost{font-size:22px;font-weight:700}
+    .sheet .why{font-size:14px;margin-top:10px;color:#8d4328}
+    .sheet footer{font-size:13px;color:#536a6f;border-top:1px solid #d4ddd5;padding-top:15px;margin-top:20px}
+    @media screen and (max-width:620px){
+      .sheet header{padding:20px 5% 100px}
+      .sheet .landscape{top:auto;height:110px;width:550px;left:auto;right:0}
+      .sheet h1{font-size:27px}
+      .sheet .body{padding:20px 5%}
+    }
+    @page{size:A4;margin:10mm}
+    @media print{
+      html,body{margin:0!important;padding:0!important;background:white!important}
+      .sheet{width:100%;border:0;color:#123441;print-color-adjust:exact;-webkit-print-color-adjust:exact;font-size:15px}
+      .sheet .body{padding:25px 4.5%}
+      .sheet .leg p,.sheet .dim,.sheet .why{font-size:14px}
+      .sheet .leg>div{padding-bottom:16px}
+      .sheet .part{break-inside:auto}
+      .sheet .ticket-line{break-inside:avoid}
+    }
+  </style>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m5 0h1m-7 3h1"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+  <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.8"/><path d="M2 20v-1a7 6 0 0114 0v1m0-15a3.5 3.5 0 010 7m2 2a5 5 0 014 5v1"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 118.2 10.5A8.4 8.4 0 015 17"/></symbol>
+  <symbol id="cake" viewBox="0 0 24 24"><path d="M2 21h20M4 21v-9a2 2 0 012-2h12a2 2 0 012 2v9M4 14q2 4 4 1t4 0 4 0 4-1M8 10V7m8 3V7m-4 3V6m0-4q-3 4 0 4t0-4Z"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-7 8 7-8 7"/></symbol>
+  <symbol id="map" viewBox="0 0 24 24"><path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3Zm7-3v15m6-12v15"/></symbol>
+  <symbol id="sunrise" viewBox="0 0 24 24"><path d="M2 17h20m-17 3h14M6 17a6 6 0 0112 0M12 4v3m8 1-2 2M4 8l2 2"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 2v2m10 8h-2m-8 10v-2M2 12h2M5 5l1.5 1.5M19 5l-1.5 1.5M5 19l1.5-1.5M19 19l-1.5-1.5"/></symbol>
+  <symbol id="print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zm10-3h1"/></symbol>
+  <symbol id="download-icon" viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v13l-5-5m5 5 5-5"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</svg>
+<div id="planner">
+  <nav class="wrap" aria-label="游园工具">
+    <div class="brand">
+      <svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="23" fill="#123e49"/>
+        <circle cx="33" cy="12" r="5" fill="#ed9261"/>
+        <path fill="#fff8e2" d="M6 16q8-7 15-5 11 5 1 12-6 6 3 2 4-3 13 4l-6 1 4 2q-15 4-19-2-3-6 3-10 7-6-4-6Z"/>
+        <path stroke="#fff8e2" d="M9 35q4-2 11 0t18-1m-24 4q6-1 11 1" stroke-width="1.5" fill="none"/>
+      </svg>
+      <span>青溪园<small>QINGXI GARDEN</small></span>
+    </div>
+    <button id="guide">游园指南</button>
+    <button id="rules">票价规则</button>
+    <button id="reset-all"><svg class="icon"><use href="#reset"/></svg>重置<span>选择</span></button>
+  </nav>
+  <header class="hero">
+    <div id="scene"></div>
+    <div class="wrap">
+      <h1>白鹭溪畔半日游<span>亲子</span></h1>
+      <p id="intro"></p>
+      <div class="trail"><span>南门出发　·　1.6 公里　·　约 2.5 小时</span>
+      <button id="explore"><svg class="icon"><use href="#map"/></svg>查看路线 <svg class="icon"><use href="#chevron"/></svg></button></div>
+    </div>
+  </header>
+  <main class="wrap layout">
+    <section class="choices" aria-label="出游安排">
+      <div class="line"><h2><svg class="icon"><use href="#calendar"/></svg>出游日期</h2><span class="muted" id="date-caption"></span></div>
+      <div class="options" role="radiogroup" aria-label="出游日期" id="dates"></div>
+      <div class="time-row"><h2><svg class="icon"><use href="#clock"/></svg>入园时段</h2>
+        <div class="options" role="radiogroup" aria-label="入园时段" id="times"></div>
+      </div>
+      <div class="line"><h2><svg class="icon"><use href="#people"/></svg>同行人 <small id="count"></small></h2><button class="link" id="all"></button></div>
+      <div id="guests"></div>
+      <div class="hint" id="hint"></div>
+    </section>
+    <aside class="ticket" aria-label="门票明细">
+      <div class="line"><h2>最省票价</h2><span id="trip"></span></div>
+      <div id="items"></div>
+      <div class="tear"></div>
+      <div class="line total-row" aria-live="polite" aria-atomic="true"><span id="subtotal"></span><strong id="total"></strong></div>
+      <button id="compare"><svg class="icon"><use href="#cake"/></svg><span><b id="reason"></b><span id="explain"></span></span><svg class="icon"><use href="#chevron"/></svg></button>
+      <button id="review" class="primary">复核行程 <svg class="icon"><use href="#arrow"/></svg></button>
+      <p class="notice">仅供规划，未预订、未锁位，不扣款</p>
+    </aside>
+  </main>
+  <footer class="wrap end">青溪园及游园安排均为虚构　·　仅供体验</footer>
+</div>
+<div id="preview" hidden>
+  <nav class="tools" aria-label="行程单操作">
+    <button id="edit"><svg class="icon"><use href="#arrow"/></svg>返回修改</button>
+    <button id="paper"><svg class="icon"><use href="#print"/></svg>打印 / PDF</button>
+    <button id="save" class="primary"><svg class="icon"><use href="#download-icon"/></svg>保存行程单</button>
+  </nav>
+  <div id="message" role="status"></div>
+  <div id="document"></div>
+</div>
+<dialog id="dialog" aria-labelledby="title">
+  <div class="line"><h2 id="title"></h2><button id="close-modal" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></div>
+  <div id="body"></div>
+</dialog>
+<noscript>请开启 JavaScript 后再打开游园计划。</noscript>
+</body>
+</html>
